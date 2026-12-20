@@ -1,7 +1,7 @@
 # Massachusetts General Hospital Monthly Dashboard
 
 ## Introduction
- As a data analyst I am working with the Massachusetts General Hospital Executive team to build a monthly dashboard to track encounters, costs and coverage to support their planning and improve care and operations.
+As a data analyst working with the Massachusetts General Hospital Executive team (simulated) to build a monthly dashboard to track encounters, costs and coverage to support their planning and improve care and operations.
 
 ### Business Objectives:
 - High-level KPIs for: costs, coverage, encounters, procedures, patients and deaths
