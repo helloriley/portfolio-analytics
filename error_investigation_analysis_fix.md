@@ -2,7 +2,7 @@
 
 ## Error
 While checking the data I noticed some discrepencies in the KPI scorecards for: Encounters, Patients and Deaths.
-Looker Studio was also showing a warning with the error message: "Data aggregation issue - The data response has a bad reaggregation" for those scorecards.
+Data Studio was also showing a warning with the error message: "Data aggregation issue - The data response has a bad reaggregation" for those scorecards.
 
 For the date range: '2021-01-01' to '2021-01-10'
 - KPI Patients scorecard showed: 63,
@@ -10,22 +10,22 @@ For the date range: '2021-01-01' to '2021-01-10'
 
 ## Investigation
 Running data checks on a reduced date range to check the values between: 2021-01-01 to 2021-01-10.
-Running SQL queries and comparing data returned from Looker Studio dashboard for each of the charts and scorecards that make up the dashboard.
+Running SQL queries and comparing data returned from Data Studio dashboard for each of the charts and scorecards that make up the dashboard.
 When running a SQL query to show the number of encounters per patient id over the date range - I started suspecting the issue but it wasn't fully clear.
 
 ## The Problem
-This was being caused by Looker Studio having issues with aggregating using a calculated encounter_date field via: PARSE_DATE() as date range dimension, then COUNT DISTINCT() within the range.
+This was being caused by Data Studio having issues with aggregating using a calculated encounter_date field via: PARSE_DATE() as date range dimension, then COUNT DISTINCT() within the range.
 
 The CSV produced from this Python includes an 'encounter_date' with the format = YYYY-MM-DD, and a data type of "datetime64".
 
-However, when importing the CSV into Looker Studio, it did not recognise the field as a Date type, even though the format was correct. Looker Studio set the type as Text.
+However, when importing the CSV into Data Studio, it did not recognise the field as a Date type, even though the format was correct. Data Studio set the type as Text.
 
-Attempting to set the type as Date (in Looker) threw an error with the suggestion to create a calculated field using PARSE_DATE('%Y-%m-%d', encounter_date).
+Attempting to set the type as Date (in Data Studio) threw an error with the suggestion to create a calculated field using PARSE_DATE('%Y-%m-%d', encounter_date).
 This worked for 65% of the charts on the dashboard, however when needing to eg: COUNT DISTINCT(patient_id) where calc_encounter_date was within the date range of the page - it was failing.
 
 
 ## The Cause
-In this instance Looker Studio is counting distinct patients per day and adding (SUM) the daily counts together - so NOT COUNT DISTINCT() OVER the date range.
+In this instance Data Studio is counting distinct patients per day and adding (SUM) the daily counts together - so NOT COUNT DISTINCT() OVER the date range.
 
 The cause was the date range dimension. A patient can have more than 1 encounter in a day and more than 1 encounter over a span of days.
 
