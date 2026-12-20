@@ -23,17 +23,17 @@ Initially ran into some discrepencies with the Dashboard KPI's, specifically whe
 Have a look at the investigation, Root Cause Analysis and fix, in: [error_investigation_analysis.md](https://github.com/helloriley/portfolio-analytics/blob/36bf48f55d7957a87920081c260c6010dc29eb4e/error_investigation_analysis.md) 
 
 ## Looker Studio Dashboard
-The Python code to explore and clean the input files to create a flattened data file for use in Looker Studio is in: [maven_hospital_analysis_dashboard.ipynb]()
-Includes the validation and checks of the data results via SQL queries and charts (matplotlib, seaborn) over a 3 month period.
+- The Python code to explore and clean the input files to create a flattened data file for use in Looker Studio is in: [maven_hospital_analysis_dashboard.ipynb](https://github.com/helloriley/portfolio-analytics/blob/5627be2cb7a499849c0cdec37a4eea0a3a267eb1/maven_hospital_analysis_dashboard.ipynb)
 
-Screenshots:
+- Includes the validation and checks of the data results via SQL queries and charts (matplotlib, seaborn) over a 3 month period.
+
+- Find the link to the live shared Google Looker Studio Dashboard, here: [Massachusetts General Hospital Monthly Dashboard](https://datastudio.google.com/reporting/1605884d-7085-45e9-bef9-9131daab69b4)
+
+### Screenshots:
 <img width="1278" height="694" alt="Looker Studio Dashboard 1a" src="https://github.com/user-attachments/assets/e291ed88-b70f-4388-b10d-6893f532c32b" />
 <img width="1277" height="600" alt="Looker Studio Dashboard 1b" src="https://github.com/user-attachments/assets/261bb028-b9af-4c24-9466-0fe823c51833" />
 
-Find the link to the live shared Google Looker Studio Dashboard, here:
-- [Massachusetts General Hospital Monthly Dashboard](https://datastudio.google.com/reporting/1605884d-7085-45e9-bef9-9131daab69b4)
-
-## Input Data Schema
+## Input Data Schemas
 <img width="1069" height="616" alt="Hospital Input Data Schemas" src="https://github.com/user-attachments/assets/059fc6dd-c381-49b5-9ea9-7b7e4f08a3fb" />
 
 ## The Process
