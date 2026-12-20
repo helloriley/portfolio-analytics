@@ -1,7 +1,6 @@
-# Error Investigation, root cause analysis and fix:
---------------------------------------------------
+# Error Investigation, Root Cause Analysis and Fix
 
-### ERROR:
+## Error
 While checking the data I noticed some discrepencies in the KPI scorecards for: Encounters, Patients and Deaths.
 Looker Studio was also showing a warning with the error message: "Data aggregation issue - The data response has a bad reaggregation" for those scorecards.
 
@@ -9,12 +8,12 @@ For the date range: '2021-01-01' to '2021-01-10'
 - KPI Patients scorecard showed: 63,
 - Expected SQL query for the same range showed: 49
 
-### INVESTIGATION:
+## Investigation
 Running data checks on a reduced date range to check the values between: 2021-01-01 to 2021-01-10.
 Running SQL queries and comparing data returned from Looker Studio dashboard for each of the charts and scorecards that make up the dashboard.
 When running a SQL query to show the number of encounters per patient id over the date range - I started suspecting the issue but it wasn't fully clear.
 
-### THE PROBLEM:
+## The Problem
 This was being caused by Looker Studio having issues with aggregating using a calculated encounter_date field via: PARSE_DATE() as date range dimension, then COUNT DISTINCT() within the range.
 
 The CSV produced from this Python includes an 'encounter_date' with the format = YYYY-MM-DD, and a data type of "datetime64".
@@ -25,12 +24,12 @@ Attempting to set the type as Date (in Looker) threw an error with the suggestio
 This worked for 65% of the charts on the dashboard, however when needing to eg: COUNT DISTINCT(patient_id) where calc_encounter_date was within the date range of the page - it was failing.
 
 
-### THE CAUSE:
+## The Cause
 In this instance Looker Studio is counting distinct patients per day and adding (SUM) the daily counts together - so NOT COUNT DISTINCT() OVER the date range.
 
 The cause was the date range dimension. A patient can have more than 1 encounter in a day and more than 1 encounter over a span of days.
 
-### THE SQL STATEMENTS:
+## The Proof - SQL Statements
 
 - What I was expecting:
 ```
@@ -57,7 +56,7 @@ The cause was the date range dimension. A patient can have more than 1 encounter
           (SELECT COUNT(DISTINCT patient_id)      FROM in_range)       AS correct_value;        -- 49
 ```
 
-### THE FIX:
+## The Fix
 This was tricky to diagnose and root out the cause, then fix/workaround it. Blends did not work.
 I roped in Claude AI and curated the problem, error message, SQL, comparisons, file and my suspicions based on the data I was seeing.
 Through analysis, testing and deduction, "we" (ClaudeAI and I) decided to test:
