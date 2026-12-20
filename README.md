@@ -17,7 +17,16 @@ The project is run using synthetic data from 2011 to 2021 and includes informati
 - Python, Pandas, Matplotlib, Seaborn, 
 - Google Looker Studio
 
+## Error Investigation, Analysis and Fix:
+Initially ran into some discrepencies with the Dashboard KPI's, specifically when using COUNT DISTINCT. I investigated and found the issue and fix, and documented the process. 
+
+Have a look at the investigation, Root Cause Analysis and fix, in: [error_investigation_analysis.md](https://github.com/helloriley/portfolio-analytics/blob/36bf48f55d7957a87920081c260c6010dc29eb4e/error_investigation_analysis.md) 
+
 ## Looker Studio Dashboard
+The Python code to explore and clean the input files to create a flattened data file for use in Looker Studio is in: [maven_hospital_analysis_dashboard.ipynb]()
+Includes the validation and checks of the data results via SQL queries and charts (matplotlib, seaborn) over a 3 month period.
+
+Screenshots:
 <img width="1278" height="694" alt="Looker Studio Dashboard 1a" src="https://github.com/user-attachments/assets/e291ed88-b70f-4388-b10d-6893f532c32b" />
 <img width="1277" height="600" alt="Looker Studio Dashboard 1b" src="https://github.com/user-attachments/assets/261bb028-b9af-4c24-9466-0fe823c51833" />
 
