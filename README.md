@@ -18,9 +18,9 @@ The project is run using synthetic data from 2011 to 2021 and includes informati
 - Google Looker Studio
 
 ## Error Investigation, Analysis and Fix:
-Initially ran into some discrepencies with the Dashboard KPI's, specifically when using COUNT DISTINCT. I investigated and found the issue and fix, and documented the process. 
+Initially ran into some discrepencies with the Dashboard KPI's, specifically when using COUNT DISTINCT. I investigated and found the issue, showed the proof and fix, and documented the process. 
 
-Have a look at the investigation, Root Cause Analysis and fix, in: [error_investigation_analysis.md](https://github.com/helloriley/portfolio-analytics/blob/36bf48f55d7957a87920081c260c6010dc29eb4e/error_investigation_analysis.md) 
+Have a look at the investigation, Root Cause Analysis and fix, in: [error_investigation_analysis_fix.md](https://github.com/helloriley/portfolio-analytics/blob/ef668ebb9259228cf23adcfc69a95ae597a801c3/error_investigation_analysis_fix.md)
 
 ## Looker Studio Dashboard
 - The Python code to explore and clean the input files to create a flattened data file for use in Looker Studio is in: [maven_hospital_analysis_dashboard.ipynb](https://github.com/helloriley/portfolio-analytics/blob/5627be2cb7a499849c0cdec37a4eea0a3a267eb1/maven_hospital_analysis_dashboard.ipynb)
