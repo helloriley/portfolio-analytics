@@ -23,7 +23,7 @@ Initially ran into some discrepencies with the Dashboard KPI's, specifically whe
 Have a look at the investigation, Root Cause Analysis and fix, in: [error_investigation_analysis_fix.md](https://github.com/helloriley/portfolio-analytics/blob/ef668ebb9259228cf23adcfc69a95ae597a801c3/error_investigation_analysis_fix.md)
 
 ## Data Studio Dashboard
-- The Python code to explore and clean the input files to create a flattened data file for use in Data Studio is in: [maven_hospital_analysis_dashboard.ipynb](https://github.com/helloriley/portfolio-analytics/blob/5627be2cb7a499849c0cdec37a4eea0a3a267eb1/maven_hospital_analysis_dashboard.ipynb)
+- Python and Pandas code to explore and clean the input files and create a flattened data file for use in Data Studio is here: [maven_hospital_analysis_dashboard.ipynb](https://github.com/helloriley/portfolio-analytics/blob/5627be2cb7a499849c0cdec37a4eea0a3a267eb1/maven_hospital_analysis_dashboard.ipynb)
 
 - Includes the validation and checks of the data results via SQL queries and charts (matplotlib, seaborn) over a 3 month period.
 
