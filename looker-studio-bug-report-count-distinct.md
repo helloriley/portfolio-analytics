@@ -17,6 +17,33 @@ start AND end).
 Looker Studio displays "Data aggregation issue - The data response has a bad reaggregation" and returns the sum of daily COUNT_DISTINCT 
 values (SUM(daily_distinct_patients)), inflating the total.
 
+## The Proof - SQL Statements
+
+- Expected:
+```
+   SELECT COUNT(DISTINCT patient_id)
+     FROM maven_hospital
+     WHERE encounter_date >= '2021-01-01' AND encounter_date < '2021-01-11';
+```
+
+- Actual, showing both correct and incorrect results, side by side:
+```
+   WITH in_range AS (
+     SELECT patient_id, encounter_date
+       FROM maven_hospital
+       WHERE encounter_date >= '2021-01-01'
+         AND encounter_date <  '2021-01-11'
+   ),
+   daily_distinct AS (
+     SELECT encounter_date,
+           COUNT(DISTINCT patient_id) AS distinct_patients_that_day
+       FROM in_range
+       GROUP BY encounter_date
+   )
+   SELECT (SELECT SUM(distinct_patients_that_day) FROM daily_distinct) AS looker_studio_value,  -- 63
+          (SELECT COUNT(DISTINCT patient_id)      FROM in_range)       AS correct_value;        -- 49
+```
+
 ## Workaround:
 1. Import the same CSV into Google Sheets first, and confirm the date field is formatted as date with ISDATE() check.
 2. Import the Google Sheets file into Looker Studio.
