@@ -3,7 +3,7 @@ Scorecard using COUNT_DISTINCT with a PARSE_DATE() Date Range Dimension on a CSV
 distinct count across the full selected date range, triggering a "bad reaggregation" error.
 
 ## Steps to Reproduce:
-1. Upload a CSV containing a valid YYYY-MM-DD column (e.g., encounter_date) and an ID column with repeat entities across days (e.g., patient_id) and within days.
+1. Upload a CSV containing a valid YYYY-MM-DD column (e.g., encounter_date) and an ID column with repeat entities across days and within days (e.g., patient_id).
 3. Note that the CSV connector imports encounter_date as Text instead of Date.
 4. Create a calculated field: PARSE_DATE('%Y-%m-%d', encounter_date).
 5. Add a Scorecard with metric COUNT_DISTINCT(patient_id) and set the calculated date field as the Date Range Dimension.
